@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jack Daniel's Glazed Burger Recipe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #020617;
+      --accent: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.15);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: #1f2937;
+      --radius-xl: 18px;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.45);
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top, #111827 0, #020617 60%, #000 100%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 960px;
+      background: linear-gradient(135deg, #020617, #020617 40%, #030712);
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid #111827;
+      overflow: hidden;
+    }
+
+    header {
+      padding: 1.75rem 2rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at top left, #111827 0, #020617 45%);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--accent);
+    }
+
+    h1 {
+      margin: 0.8rem 0 0.3rem;
+      font-size: clamp(2rem, 3vw, 2.4rem);
+      letter-spacing: 0.03em;
+    }
+
+    header p {
+      margin: 0;
+      max-width: 46rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background-color: rgba(15, 23, 42, 0.7);
+    }
+
+    main {
+      padding: 1.5rem 2rem 2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.75rem;
+    }
+
+    @media (max-width: 800px) {
+      main {
+        grid-template-columns: 1fr;
+        padding: 1.5rem 1.25rem 1.75rem;
+      }
+
+      header {
+        padding: 1.5rem 1.25rem 1rem;
+      }
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .hero {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid #1f2933;
+      background: #020617;
+    }
+
+    .hero img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: auto 1rem 1rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(3, 7, 18, 0.85);
+      color: var(--text-muted);
+      display: inline-flex;
+      gap: 0.6rem;
+      font-size: 0.75rem;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(15, 23, 42, 0.8);
+    }
+
+    .hero-overlay strong {
+      color: var(--accent);
+    }
+
+    section {
+      margin: 0;
+      padding: 1.1rem 1.1rem 1rem;
+      border-radius: var(--radius-xl);
+      background-color: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      font-size: 1.2rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    p.lead {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    ul,
+    ol {
+      margin: 0.25rem 0 0;
+      padding-left: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+      line-height: 1.5;
+      position: relative;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    li:hover {
+      transform: translateX(2px);
+      color: #e5e7eb;
+    }
+
+    .tagline {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .tips {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0.3rem 0 0;
+    }
+
+    .tips strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nutrition {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.4rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .nutrition caption {
+      text-align: left;
+      margin-bottom: 0.4rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .nutrition th,
+    .nutrition td {
+      padding: 0.35rem 0.5rem;
+      border-bottom: 1px solid rgba(55, 65, 81, 0.7);
+    }
+
+    .nutrition th {
+      text-align: left;
+      font-weight: 500;
+    }
+
+    .nutrition tr:last-child th,
+    .nutrition tr:last-child td {
+      border-bottom: none;
+    }
+
+    footer {
+      padding: 0.75rem 2rem 1.1rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background-color: rgba(2, 6, 23, 0.95);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Signature burger night
+      </div>
+
+      <h1>Jack Daniel's Glazed Burger</h1>
+
+      <p>
+        A smoky-sweet Jack Daniel's glaze, juicy beef patty, melted cheese and
+        toasted brioche come together in this restaurant-style burger you can
+        easily make at home.
+      </p>
+
+      <div class="meta">
+        <span>⏱ Prep: 20 min</span>
+        <span>🔥 Cook: 15 min</span>
+        <span>🍽 Serves: 2</span>
+        <span>🥃 Glaze: Jack Daniel's Tennessee Whiskey</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- LEFT COLUMN: hero + notes -->
+      <div class="column">
+        <aside class="hero" aria-label="Jack Daniel's glazed burger photo">
+          <img
+            src="https://hostthetoast.com/wp-content/uploads/2018/07/Jack-Daniels-Burgers-13.jpg"
+            alt="Jack Daniels burger with sticky whiskey glaze, cheese, bacon and lettuce"
+          />
+          <div class="hero-overlay">
+            <span><strong>Chef’s note:</strong> glaze is the star — don’t rush it.</span>
+          </div>
+        </aside>
+
+        <section aria-label="Cook's notes and nutrition">
+          <h2>Cook's Notes</h2>
+          <p class="lead">
+            These numbers are approximate and will vary based on your ingredients,
+            but they give a good ballpark for one loaded burger.
+          </p>
+          <table class="nutrition">
+            <caption>Approximate nutrition per burger</caption>
+            <tbody>
+              <tr>
+                <th scope="row">Calories</th>
+                <td>~780 kcal</td>
+              </tr>
+              <tr>
+                <th scope="row">Protein</th>
+                <td>38 g</td>
+              </tr>
+              <tr>
+                <th scope="row">Carbohydrates</th>
+                <td>48 g</td>
+              </tr>
+              <tr>
+                <th scope="row">Fat</th>
+                <td>45 g</td>
+              </tr>
+              <tr>
+                <th scope="row">Pro tip</th>
+                <td>
+                  For a deeper smoky note, add a pinch of smoked paprika to
+                  the glaze and lightly char the buns.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="tips">
+            <strong>Alcohol-free version:</strong> swap the whiskey for apple
+            juice with a dash of smoked paprika — you still get sweetness and
+            depth without the booze.
+          </p>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: ingredients + instructions -->
+      <div class="column">
+        <section aria-labelledby="ingredients-heading">
+          <h2 id="ingredients-heading">Ingredients</h2>
+          <p class="tagline">
+            Quantities below make two generously loaded burgers.
+          </p>
+
+          <ul>
+            <li>2 brioche burger buns, lightly toasted</li>
+            <li>2 beef patties (about 150 g each), 80% lean</li>
+            <li>2 slices sharp cheddar or American cheese</li>
+            <li>1 small red onion, sliced into rings</li>
+            <li>2–3 lettuce leaves and 2 tomato slices</li>
+            <li>2 tbsp mayonnaise (optional, for the bun)</li>
+            <li>Sea salt and freshly ground black pepper</li>
+            <li>
+              60 ml Jack Daniel's whiskey, 3 tbsp brown sugar, 2 tbsp
+              ketchup, 1 tbsp soy sauce, pinch of chili flakes (for the glaze)
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="instructions-heading">
+          <h2 id="instructions-heading">Instructions</h2>
+
+          <ol>
+            <li>
+              <strong>Simmer the Jack Daniel's glaze:</strong>
+              Combine whiskey, brown sugar, ketchup and soy sauce. Simmer
+              gently 8–10 minutes until glossy and slightly thickened.
+            </li>
+            <li>
+              <strong>Prep toppings:</strong>
+              Slice the red onion and tomatoes, wash and dry lettuce leaves,
+              and toast buns until golden at the edges.
+            </li>
+            <li>
+              <strong>Cook patties:</strong>
+              Season patties well with salt and pepper. Sear 3–4 minutes per
+              side, depending on thickness and desired doneness.
+            </li>
+            <li>
+              <strong>Glaze and melt:</strong>
+              During the last minute of cooking, spoon glaze over each patty,
+              then top with cheese and cover briefly to melt.
+            </li>
+            <li>
+              <strong>Assemble:</strong>
+              Spread mayonnaise on buns if using. Layer lettuce and tomato,
+              add the glazed patty with melted cheese, then finish with onion
+              rings and an extra drizzle of glaze.
+            </li>
+            <li>
+              <strong>Serve:</strong>
+              Cap with the top bun and enjoy immediately with fries or a crisp
+              side salad.
+            </li>
+          </ol>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <span>Crafted as a practice project for a recipe page lab.</span>
+    </footer>
+  </div>
+</body>
+</html>
